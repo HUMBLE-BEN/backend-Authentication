@@ -1,3 +1,4 @@
+
 const joi = require("joi");
 
 
@@ -28,12 +29,25 @@ const authSchema = {
     }),
 
 
-    // forgotPassword:
-    //     joi.object({
-    //         email: joi.string().trim().lowercase().required().email(),
-    //         otp: joi.string().required().min(6).max(6),
-    //         newPassword: joi.string().required().min(8).max(32),
-    //     }),
+    forgotPassword:
+        joi.object({
+            email: joi.string().trim().lowercase().required().email(),
+            otp: joi.string().required().min(6).max(6),
+            newPassword: joi.string().required().min(8).max(32),
+        }),
+
+
+    createProduct:
+        joi.object({
+            name: joi.string().required().min(3).max(30),
+            price: joi.number().required().min(0),
+            discription: joi.string().required().min(3).max(1000),
+            catigory: joi.string().required().min(3).max(30),
+            brand: joi.string().required().min(3).max(30),
+            quantity: joi.number().required().min(0),
+            images: joi.array().items(joi.string().required().min(1)),
+        })
+
 
 };
 

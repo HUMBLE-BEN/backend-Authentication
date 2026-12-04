@@ -1,13 +1,11 @@
 
 
 
-const authorizeAdmin = async (req, res, next) => {
-    if (!req.user || req.role !== "admin ") {
-
-        return res.status(401).json({
+const authorizeAdmin = (req, res, next) => {
+    if (!req.user || req.user.role !== "admin") {
+        return res.status(403).json({
             success: false,
-            Message: "Access  denied Administrator priviage are require for this action",
-
+            message: "Access denied. Administrator privileges are required for this action.",
         })
     }
     next()

@@ -5,6 +5,7 @@ const cookie_parser = require("cookie-parser")
 const connectDB = require("./src/config/db");
 const ENV = require("./src/config/env");
 const authRouter = require("./src/routes/auth.router");
+const productRouter = require("./src/routes/product.router");
 
 const app = express();
 
@@ -26,6 +27,7 @@ app.get("/health", (req, res) => {
 
 // routes
 app.use("/auth", authRouter);
+app.use("/api/products", productRouter)
 
 // Global error handler (must come after all routes)
 app.use((req, res) => {

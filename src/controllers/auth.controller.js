@@ -476,7 +476,7 @@ const resetPassword = async (req, res) => {
         const hashPassword = await bcrypt.hash(newPassword, 10)
 
 
-        user.newPassword = hashPassword,
+        user.password = hashPassword,
             user.otp = null,
             user.otpExpireAt = null,
             user.refreshToken = null,
